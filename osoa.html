@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Birthday Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1200px;
+      background: linear-gradient(to top, #000010, #0a0a1a);
+      position: relative;
+    }
+
+    .night-sky {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -2;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 5px white;
+      animation: moveStar 40s linear infinite, glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes moveStar {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(100vh); }
+    }
+
+    @keyframes glow {
+      0% { opacity: 0.5; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .moon {
+      position: absolute;
+      top: 60px;
+      right: 60px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ccc);
+      border-radius: 50%;
+      box-shadow: 0 0 40px #fff;
+      z-index: -1;
+    }
+
+    .book {
+      position: relative;
+      width: 90vw;
+      max-width: 640px;
+      height: 440px;
+      display: flex;
+      transition: margin-left 1.2s ease-in-out;
+      margin-left: 500px  }  .book.open .right-page {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .book.open .left-page {
+      transform: rotateY(-180deg);
+      z-index: 0;
+      animation: none;
+    }
+
+    .right-page {
+      width: 50%;
+      height: 100%;
+      background: #ffe4ec;
+      border-radius: 0 10px 10px 0;
+      box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      transform: translateX(100px);
+      opacity: 0;
+      transition: transform 1s ease, opacity 1s ease;
+    }
+
+    .left-page {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: left;
+      transform-style: preserve-3d;
+      transition: transform 1.2s ease-in-out;
+      border-radius: 10px 0 0 10px;
+      box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+      z-index: 2;
+      cursor: pointer;
+      animation: glow-pulse 2s infinite;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 10px #ffd700; }
+      50% { box-shadow: 0 0 20px #ff8c00; }
+    }
+
+    .left-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      backface-visibility: hidden;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .left-content h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #5a3921;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .left-content .hint {
+      position: absolute;
+      bottom: 20px;
+      font-size: 14px;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .message {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: #4a2a2a;
+      line-height: 1.7;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: red;
+      border-radius: 50%;
+      animation: fall 3s linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .book {
+        width: 95vw;
+        height: 320px;
+      }
+      .left-content h1 {
+        font-size: 1.7rem;
+      }
+      .message {
+        font-size: 1rem;
+      }
+      .right-page {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .book {
+        height: 260px;
+      }
+      .left-content h1 {
+        font-size: 1.4rem;
+      }
+      .message {
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+      .left-content .hint {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="night-sky" id="sky"></div>
+  <div class="moon"></div>
+
+  <div class="book" id="book">
+    <div class="right-page">
+      <div class="message" id="msg"></div>
+    </div>
+    <div class="left-page" id="leftPage">
+      <div class="left-content">
+        <h1>Happy Birthday<br>Muhtarma!</h1>
+        <p class="hint">Click to open</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const book = document.getElementById('book');
+    const leftPage = document.getElementById('leftPage');
+    const messageBox = document.getElementById('msg');
+
+    const messageLines = [
+      "To the most wonderful person,",
+      "May your birthday be filled with love,",
+      "joy, and unforgettable moments.",
+      "Happy Birthday, Muhtarma! 💖"
+    ];
+
+    leftPage.addEventListener('click', () => {
+      book.classList.toggle('open');
+      if (book.classList.contains('open')) {
+        launchConfetti();
+        typeMessage();
+      } else {
+        messageBox.innerHTML = '';
+      }
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = Math.random() * 20 + 'vh';
+        confetti.style.backgroundColor = ['#f00', '#0f0', '#00f', '#ff0', '#0ff'][Math.floor(Math.random() * 5)];
+        confetti.style.width = confetti.style.height = Math.random() * 8 + 4 + 'px';
+        confetti.style.animationDelay = Math.random() * 0.3 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    function typeMessage() {
+      messageBox.innerHTML = '';
+      let line = 0;
+      let char = 0;
+
+      function type() {
+        if (line < messageLines.length) {
+          if (char < messageLines[line].length) {
+            messageBox.innerHTML += messageLines[line][char];
+            char++;
+            setTimeout(type, 40);
+          } else {
+            messageBox.innerHTML += '\n';
+            line++;
+            char = 0;
+            setTimeout(type, 400);
+          }
+        }
+      }
+
+      type();
+    }
+
+    // Create stars in background
+    function generateStars() {
+      const sky = document.getElementById('sky');
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        const size = Math.random() * 2 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.animationDuration = `${20 + Math.random() * 20}s`;
+        star.style.animationDelay = `${Math.random() * 5}s`;
+        sky.appendChild(star);
+      }
+    }
+
+    window.onload = generateStars;
+  </script>
+</body>
+</html>

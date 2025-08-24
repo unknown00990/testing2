@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cut the Cake</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Pacifico', cursive;
+      background-color: black;
+      position: relative;
+    }
+
+    .bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      object-fit: contain;
+      background-color: black;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .message-line {
+      display: flex;
+      gap: 20px;
+      font-size: 3rem;
+      justify-content: center;
+    }
+
+    .celebrate-btn {
+      display: none;
+      margin-top: 40px;
+      padding: 12px 32px;
+      font-size: 1rem;
+      background: linear-gradient(45deg, #ff69b4, #ff85a2);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      font-family: 'Segoe UI', sans-serif;
+      transition: transform 0.3s ease;
+    }
+
+    .celebrate-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .start-screen {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: black;
+      color: white;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .start-btn {
+      margin-top: 20px;
+      padding: 14px 36px;
+      font-size: 1.2rem;
+      background: #ff69b4;
+      border: none;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      font-family: 'Segoe UI', sans-serif;
+      transition: transform 0.3s ease;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎬 Background video -->
+  <video class="bg-video" id="cakeVideo">
+    <source src="fir.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- 🎉 Message + Final Button -->
+  <div class="content">
+    <div class="message-line">
+      <span>🎉 Happy</span>
+      <span>Birthday</span>
+      <span>Muhtarma 🎉</span>
+    </div>
+    <button class="celebrate-btn" id="cakeBtn">Let's Cut the Cake 🎂</button>
+  </div>
+
+  <!-- 🚀 Start Screen -->
+  <div class="start-screen" id="startScreen">
+    <h1>Tap to Start Surprise 🎁</h1>
+    <button class="start-btn" id="startBtn">Start</button>
+  </div>
+
+  <script>
+    const video = document.getElementById('cakeVideo');
+    const cakeBtn = document.getElementById('cakeBtn');
+    const startBtn = document.getElementById('startBtn');
+    const startScreen = document.getElementById('startScreen');
+
+    startBtn.addEventListener('click', () => {
+      // Hide the start screen
+      startScreen.style.display = 'none';
+
+      // Play the video with sound
+      video.play().catch((error) => {
+        alert("Your browser blocked autoplay with sound. Please press play manually.");
+      });
+    });
+
+    // Show final button after video ends
+    video.addEventListener('ended', () => {
+      cakeBtn.style.display = 'inline-block';
+    });
+  </script>
+
+</body>
+</html>

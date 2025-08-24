@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surprise Video</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    video {
+      width: 90%;
+      max-width: 600px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+    }
+
+    #nextBtn {
+      margin-top: 25px;
+      padding: 14px 36px;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, #ff4e8d, #ff92c2);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 15px rgba(255, 105, 180, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    #nextBtn:hover {
+      background: linear-gradient(135deg, #ff65a3, #ffa3d3);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #ff85b6, 0 0 30px #ffc2dd;
+    }
+  </style>
+</head>
+<body>
+
+  <video id="surpriseVideo" autoplay muted playsinline>
+    <source src="timer.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <button id="nextBtn" onclick="window.location.href='final.html'">Next</button>
+
+  <script>
+    const video = document.getElementById('surpriseVideo');
+    const nextBtn = document.getElementById('nextBtn');
+
+    video.onended = () => {
+      nextBtn.style.display = 'inline-block';
+    };
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cut the Cake</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Pacifico', cursive;
+      background-color: black;
+      position: relative;
+    }
+
+    .bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      background-color: black;
+      z-index: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .bg-video {
+        object-fit: contain;
+      }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+      padding: 20px;
+    }
+
+    .message-line {
+      display: flex;
+      gap: 14px;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .celebrate-btn {
+      display: none;
+      margin-top: 40px;
+      padding: 14px 34px;
+      font-size: 1rem;
+      background: linear-gradient(45deg, #ff69b4, #ff85a2);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      font-family: 'Segoe UI', sans-serif;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .celebrate-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .celebrate-btn::before {
+      content: "";
+      position: absolute;
+      top: -10px; left: -10px; right: -10px; bottom: -10px;
+      background: radial-gradient(circle, rgba(255,102,163,0.3), transparent 70%);
+      border-radius: 50px;
+      z-index: -1;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎥 Background Video with Muted -->
+  <video class="bg-video" id="cakeVideo" autoplay muted playsinline>
+    <source src="fir.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- 🎂 Content -->
+  <div class="content">
+    <div class="message-line">
+      <span>🎉 Happy</span>
+      <span>Birthday</span>
+      <span>Muhtarma 🎉</span>
+    </div>
+    <button class="celebrate-btn" id="cakeBtn" onclick="window.location.href='cake.html'">
+      Let's Cut the Cake 🎂
+    </button>
+  </div>
+
+  <script>
+    const video = document.getElementById('cakeVideo');
+    const button = document.getElementById('cakeBtn');
+
+    video.addEventListener('ended', () => {
+      button.style.display = 'inline-block';
+    });
+
+    // Try to play if autoplay failed
+    video.play().catch(() => {
+      console.log('Autoplay blocked — waiting for user interaction.');
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>3D Birthday Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: url('https://images.unsplash.com/photo-1589216532372-8efc3c142fa2?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      perspective: 1200px;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .scene {
+      width: 320px;
+      height: 440px;
+      position: relative;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transform-origin: left;
+      transition: transform 1s ease-in-out;
+    }
+
+    /* ✅ Fix: move card toward center when open */
+    .scene.open .card {
+      transform: rotateY(-150deg) translateX(160px) translateZ(40px);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, #ffd700, #ff8c00);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .card-front h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      color: #5a3921;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .card-inside {
+      background: #fffaf0;
+      transform: rotateY(180deg);
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: -30px;
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .wish-card {
+      width: 320px;
+      height: 440px;
+      background: #ffffffea;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      /* Optional fine-tuning */
+      transform: translateX(-20px);
+    }
+
+    .wish-card.open {
+      display: flex;
+    }
+
+    .message {
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px;
+      color: #5a3921;
+      line-height: 1.7;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="scene">
+      <div class="card">
+        <div class="card-face card-front">
+          <h1>Happy Birthday Muhtarma!</h1>
+          <p class="hint">Click to open</p>
+        </div>
+        <div class="card-face card-inside"></div>
+      </div>
+    </div>
+
+    <div class="wish-card" id="wishCard">
+      <div class="message" id="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const scene = document.querySelector('.scene');
+    const messageBox = document.getElementById('msg');
+    const wishCard = document.getElementById('wishCard');
+
+    const messageLines = [
+      "To the most wonderful person,",
+      "May your birthday be filled with love,",
+      "joy, and unforgettable moments.",
+      "Happy Birthday, Muhtarma! 🎉"
+    ];
+
+    scene.addEventListener('click', () => {
+      scene.classList.toggle('open');
+      if (scene.classList.contains('open')) {
+        wishCard.classList.add('open');
+        typeMessage();
+      } else {
+        messageBox.innerHTML = '';
+        wishCard.classList.remove('open');
+      }
+    });
+
+    function typeMessage() {
+      messageBox.innerHTML = '';
+      let line = 0;
+      let char = 0;
+
+      function type() {
+        if (line < messageLines.length) {
+          if (char < messageLines[line].length) {
+            messageBox.innerHTML += messageLines[line][char];
+            char++;
+            setTimeout(type, 40);
+          } else {
+            messageBox.innerHTML += "<br>";
+            line++;
+            char = 0;
+            setTimeout(type, 500);
+          }
+        }
+      }
+
+      type();
+    }
+  </script>
+</body>
+</html>

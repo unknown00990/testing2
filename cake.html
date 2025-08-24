@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Celebration!</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .instruction-text {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+      text-shadow: 0 0 5px rgba(0,0,0,0.4);
+      animation: pulse 2s infinite;
+      z-index: 10;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .birthday-text {
+      font-family: 'Pacifico', cursive;
+      font-size: 4rem;
+      font-weight: bold;
+      color: #ff4081;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff4081;
+      margin-bottom: 40px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 4px solid rgba(255,255,255,0.75);
+      animation: typing 4s steps(30, end) 1 forwards;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    .cake-container {
+      position: relative;
+      width: 300px;
+      height: 250px;
+      margin: 0 auto;
+      perspective: 800px;
+    }
+
+    .cake {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(15deg);
+    }
+
+    .layer {
+      position: absolute;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .layer-1 {
+      width: 250px;
+      height: 60px;
+      background: linear-gradient(to bottom, #3e2723, #5d4037);
+      bottom: 0;
+      left: 25px;
+    }
+
+    .layer-2 {
+      width: 200px;
+      height: 50px;
+      background: linear-gradient(to bottom, #6d4c41, #8d6e63);
+      bottom: 60px;
+      left: 50px;
+    }
+
+    .layer-3 {
+      width: 150px;
+      height: 40px;
+      background: linear-gradient(to bottom, #a1887f, #d7ccc8);
+      bottom: 110px;
+      left: 75px;
+    }
+
+    .icing {
+      position: absolute;
+      height: 15px;
+      background: linear-gradient(to bottom, #fff, #ffd1dc);
+      border-radius: 50% 50% 0 0;
+    }
+
+    .icing-1 { width: 270px; bottom: 60px; left: 15px; }
+    .icing-2 { width: 220px; bottom: 110px; left: 40px; }
+    .icing-3 { width: 170px; bottom: 150px; left: 65px; }
+
+    .candle {
+      position: absolute;
+      width: 10px;
+      height: 60px;
+      background: linear-gradient(to right, #ff8a80, #ff5252, #ff8a80);
+      border-radius: 5px 5px 0 0;
+      z-index: 20;
+      bottom: 150px;
+      left: 135px;
+    }
+
+    .flame {
+      position: absolute;
+      width: 15px;
+      height: 25px;
+      background: linear-gradient(to bottom, #ffeb3b, #ff9800, #f44336);
+      border-radius: 50% 50% 20% 20%;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 15px #ff9800;
+      animation: flicker 0.8s infinite alternate;
+      cursor: pointer;
+    }
+
+    .flame::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      top: 5px;
+      left: 2.5px;
+      animation: glow 1s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); }
+      100% { transform: translateX(-50%) scale(1.1) translateY(-5px); }
+    }
+
+    @keyframes glow {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.8; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); text-shadow: 0 0 10px #fff, 0 0 20px #ff4081; }
+      50% { transform: scale(1.05); text-shadow: 0 0 15px #fff, 0 0 30px #ff4081; }
+      100% { transform: scale(1); text-shadow: 0 0 10px #fff, 0 0 20px #ff4081; }
+    }
+
+    .balloon {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 24px;
+      color: white;
+      z-index: 1;
+      text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+      animation: floatBalloon 10s linear infinite;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      width: 2px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes floatBalloon {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(-1200px) rotate(360deg); opacity: 0; }
+    }
+
+    #fireworks {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .wish-button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #ff4081, #ff80ab);
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      animation: pulse 1.5s infinite;
+      position: relative;
+      z-index: 10;
+      display: none;
+    }
+
+    .wish-button:hover {
+      background: linear-gradient(135deg, #ff80ab, #ff4081);
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #ff4081;
+    }
+
+    @media (max-width: 768px) {
+      .birthday-text {
+        font-size: 2.2rem;
+        margin-top: 40px;
+        margin-bottom: 20px;
+      }
+      .wish-button {
+        font-size: 1.2rem;
+        padding: 10px 20px;
+      }
+      .cake-container {
+        width: 220px;
+        height: 180px;
+        transform: scale(0.85);
+      }
+      .instruction-text {
+        font-size: 0.95rem;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworks"></canvas>
+
+  <div class="instruction-text">Click on the flame to blow the candle! 🎂</div>
+
+  <div class="container">
+    <div class="birthday-text">🎉 Happy Birthday Muhtarma! 🎉</div>
+
+    <div class="cake-container">
+      <div class="cake">
+        <div class="layer layer-1"></div>
+        <div class="layer layer-2"></div>
+        <div class="layer layer-3"></div>
+        <div class="icing icing-1"></div>
+        <div class="icing icing-2"></div>
+        <div class="icing icing-3"></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+    </div>
+
+    <a id="wishButton" href="osoa.html" class="wish-button">Wish Card</a>
+  </div>
+
+  <script>
+    const message = "HAPPY BIRTHDAY";
+    const colors = ['#FF5252','#FF4081','#E040FB','#7C4DFF','#536DFE','#448AFF','#40C4FF','#18FFFF','#64FFDA','#69F0AE','#B2FF59','#EEFF41','#FFFF00','#FFD740','#FFAB40','#FF6E40'];
+
+    for (let i = 0; i < message.length; i++) createBalloon(message[i]);
+
+    function createBalloon(letter) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = `${Math.random() * 90}%`;
+      balloon.style.bottom = '-100px';
+      balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.animationDelay = `${Math.random() * 5}s`;
+      balloon.textContent = letter;
+      document.body.appendChild(balloon);
+    }
+
+    const flame = document.querySelector('.flame');
+    flame.addEventListener('click', function () {
+      if (!this.classList.contains('blown')) blowCandle(this);
+    });
+
+    function blowCandle(flame) {
+      flame.style.animation = 'none';
+      flame.style.transition = 'all 0.5s ease-out';
+      flame.style.opacity = '0';
+      flame.style.transform = 'translateX(-50%) scale(0)';
+      flame.classList.add('blown');
+      document.querySelector('.instruction-text').style.display = 'none';
+      setTimeout(startCelebration, 1000);
+    }
+
+    function startCelebration() {
+      const text = document.querySelector('.birthday-text');
+      text.style.display = 'inline-block';
+
+      const duration = 15000;
+      const animationEnd = Date.now() + duration;
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+      function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const interval = setInterval(() => {
+        const timeLeft = animationEnd - Date.now();
+        if (timeLeft <= 0) return clearInterval(interval);
+        const particleCount = 50 * (timeLeft / duration);
+        confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+        confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+      }, 250);
+
+      setTimeout(() => {
+        document.getElementById('wishButton').style.display = 'inline-block';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
